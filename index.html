@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+                url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+.card {
+    max-width: 700px;
+    padding: 50px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+        h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(180, 100, 255, 0.8);
+}
+
+        p {
+            font-size: 20px;
+            color: #dddddd;
+            margin-bottom: 30px;
+        }
+
+        .
+    .button {
+    display: inline-block;
+    padding: 14px 32px;
+    background: rgba(130, 60, 220, 0.35) !important;
+    color: white !important;
+    text-decoration: none;
+    border: 1px solid rgba(190, 120, 255, 0.8);
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 0 22px rgba(150, 80, 255, 0.65);
+    transition: 0.3s ease;
+}
+
+.button:hover {
+    transform: scale(1.1);
+    background: rgba(160, 80, 255, 0.55) !important;
+    box-shadow: 0 0 40px rgba(180, 100, 255, 1);
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>My Website</h1>
+            <p>Welcome to my first professional website.</p>
+
+            <a href="secret.html"
+   style="display:inline-block;
+          padding:14px 32px;
+          background:rgba(130,60,220,0.35);
+          color:white;
+          text-decoration:none;
+          border:1px solid rgba(190,120,255,0.8);
+          border-radius:30px;
+          font-weight:bold;
+          box-shadow:0 0 22px rgba(150,80,255,0.65);">
+    ✨ Explore
+</a>
+        </div>
+    </div>
+
+</body>
+</html>

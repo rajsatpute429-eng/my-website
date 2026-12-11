@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aim Trainer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                linear-gradient(rgba(10, 0, 25, 0.8), rgba(0, 0, 0, 0.95)),
+                url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=80");
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        h1 {
+            padding-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        #gameArea {
+            position: relative;
+            width: 90%;
+            max-width: 900px;
+            height: 500px;
+            margin: auto;
+            border: 1px solid rgba(190, 120, 255, 0.6);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 30px rgba(150,80,255,0.3);
+            overflow: hidden;
+        }
+
+        #target {
+            display: none;
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #a855f7;
+            border: 4px solid white;
+            box-shadow: 0 0 25px #a855f7;
+            cursor: crosshair;
+        }
+
+        button {
+            margin: 20px;
+            padding: 14px 30px;
+            border: 1px solid rgba(190,120,255,0.7);
+            border-radius: 30px;
+            background: rgba(130,60,220,0.25);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(150,80,255,0.5);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px rgba(180,100,255,0.9);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎯 Aim Trainer</h1>
+
+    <div class="stats">
+        Score: <span id="score">0</span>
+        &nbsp; | &nbsp;
+        Time: <span id="time">30</span>s
+    </div>
+
+    <button onclick="startGame()">🔥 Start Game</button>
+
+    <div id="gameArea">
+        <div id="target" onclick="hitTarget()"></div>
+    </div>
+
+    <script>
+        let score = 0;
+        let time = 30;
+        let gameRunning = false;
+        let timer;
+
+        const target = document.getElementById("target");
+        const gameArea = document.getElementById("gameArea");
+
+        function startGame() {
+            score = 0;
+            time = 30;
+            gameRunning = true;
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("time").textContent = time;
+
+            target.style.display = "block";
+            moveTarget();
+
+            clearInterval(timer);
+
+            timer = setInterval(() => {
+                time--;
+                document.getElementById("time").textContent = time;
+
+                if (time <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function moveTarget() {
+            const maxX = gameArea.clientWidth - target.offsetWidth;
+            const maxY = gameArea.clientHeight - target.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            target.style.left = x + "px";
+            target.style.top = y + "px";
+        }
+
+        function hitTarget() {
+            if (!gameRunning) return;
+
+            score++;
+            document.getElementById("score").textContent = score;
+
+            moveTarget();
+        }
+
+        function endGame() {
+            gameRunning = false;
+            clearInterval(timer);
+            target.style.display = "none";
+
+            alert("🔥 Game Over! Your score: " + score);
+        }
+    </script>
+
+</body>
+</html>
